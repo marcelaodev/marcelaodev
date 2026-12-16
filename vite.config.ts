@@ -1,25 +1,32 @@
-import { copyFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 /**
- * GitHub Pages serves 404.html for unknown paths. Copying the SPA shell there lets
- * deep links such as /studio and /brief boot the router on a hard refresh.
+ * GitHub Pages has no server-side rewrites. Emitting the SPA shell as real files for
+ * /studio/ and /brief/ gives those deep links a clean HTTP 200, while 404.html lets any
+ * other client-side route (e.g. a typo URL) boot the router and render the localized 404.
  */
-function spaFallback(): Plugin {
+function githubPagesRoutes(): Plugin {
   return {
-    name: 'marcelao-spa-fallback',
+    name: 'marcelao-github-pages-routes',
     apply: 'build',
     closeBundle() {
       const outDir = resolve(process.cwd(), 'dist');
-      copyFileSync(resolve(outDir, 'index.html'), resolve(outDir, '404.html'));
+      const index = resolve(outDir, 'index.html');
+      copyFileSync(index, resolve(outDir, '404.html'));
+      for (const route of ['studio', 'brief']) {
+        const dir = resolve(outDir, route);
+        mkdirSync(dir, { recursive: true });
+        copyFileSync(index, resolve(dir, 'index.html'));
+      }
     },
   };
 }
 
 export default defineConfig({
-  plugins: [react(), spaFallback()],
+  plugins: [react(), githubPagesRoutes()],
   server: { port: 5173, strictPort: true },
   preview: { port: 4173, strictPort: true },
   build: {
