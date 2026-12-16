@@ -1,0 +1,17 @@
+{
+  "name": "marcelao-dev",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "marcelao.dev — creative engineering studio site, productized 3D launch-loop offer, and the free Loop Studio that renders six-second videos in the browser.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit --pretty false",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "capture": "npm run build && node scripts/capture-demos.mjs",
+    "og": "node scripts/build-og.mjs"
+  }
+}
