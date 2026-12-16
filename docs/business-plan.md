@@ -150,6 +150,8 @@ Pick **one** primary expansion, not all three:
 - **Poki:** 100% of revenue on players you bring directly, 50/50 on Poki-sourced players under a web-exclusive deal (default term five years; Steam/app stores excluded). Non-exclusive deals pay a one-time flat licence instead. ([Poki docs](https://developers.poki.com/guide/working-with-poki), [Portal Ready](https://portalready.world/portals/portal-payouts-compared))
 - **GameDistribution:** 33% of net revenue, non-exclusive, €100 payout threshold. ([terms](https://static.gamedistribution.com/terms/developer.html))
 
+> **Status update (2026-12-16):** the first prototype is built and live: **Orbit Lock** at `https://marcelao.dev/play/` (one-button Three.js timing game, mobile-first, portal SDK hooks for CrazyGames/Poki) plus a standalone portal zip at `public/downloads/orbit-lock-portal.zip` (~557 KB). See `docs/game-portal-submission.md`. Next game steps are user-only (portal developer accounts + payout onboarding + upload) and should stay capped until the service arm hits its targets.
+
 **Recommended game strategy (after service is generating cash):**
 
 1. Build one small, original, mobile-first browser game in a 2–3 week sprint (constraints: <250MB, <1500 files, instant load, SDK hooks ready, no external ads).

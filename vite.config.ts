@@ -16,7 +16,7 @@ function githubPagesRoutes(): Plugin {
       const outDir = resolve(process.cwd(), 'dist');
       const index = resolve(outDir, 'index.html');
       copyFileSync(index, resolve(outDir, '404.html'));
-      for (const route of ['studio', 'brief']) {
+      for (const route of ['studio', 'brief', 'play']) {
         const dir = resolve(outDir, route);
         mkdirSync(dir, { recursive: true });
         copyFileSync(index, resolve(dir, 'index.html'));

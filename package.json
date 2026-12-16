@@ -12,7 +12,11 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "capture": "npm run build && node scripts/capture-demos.mjs",
-    "og": "node scripts/build-og.mjs"
+    "og": "node scripts/build-og.mjs",
+    "export:videos": "node scripts/export-demos.mjs",
+    "launch:video": "node scripts/build-launch-video.mjs",
+    "launch:bundle": "npm run build && node scripts/export-demos.mjs && node scripts/build-launch-video.mjs",
+    "build:portal": "vite build --config vite.portal.config.ts && node scripts/package-portal.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

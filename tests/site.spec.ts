@@ -73,6 +73,9 @@ test.describe('marcelao.dev landing', () => {
     await expect(page.locator('.price-card')).toContainText(['US$ 450', 'US$ 1.900', 'US$ 2.800']);
     await expect(page.locator('.price-card').last()).toContainText('a partir de');
     await expect(page.locator('.faq-item')).toHaveCount(9);
+    await expect(page.locator('.nav-links a', { hasText: 'Jogo' })).toHaveAttribute('href', '/#jogo');
+    await expect(page.locator('.game-promo a.btn')).toHaveAttribute('href', '/play/');
+    await expect(page.locator('.specimen-downloads-links a')).toHaveCount(4);
 
     const socialLinks = page.locator('.connect-link');
     await expect(socialLinks).toHaveCount(9);
@@ -295,9 +298,88 @@ test.describe('errors and legacy routes', () => {
     expect(pdf.status()).toBe(200);
     expect((await pdf.body()).subarray(0, 4).toString('ascii')).toBe('%PDF');
 
+    for (const file of ['orbit-9x16.mp4', 'kinetic-9x16.mp4', 'ribbon-9x16.mp4', 'launch-video-9x16.mp4']) {
+      const video = await request.get(`${BASE}/demos/${file}`);
+      expect(video.status()).toBe(200);
+      expect(video.headers()['content-type']).toContain('video/mp4');
+      expect((await video.body()).subarray(4, 8).toString('ascii')).toBe('ftyp');
+    }
+
+    const play = await request.get(`${BASE}/play/`);
+    expect(play.status()).toBe(200);
+    expect(await play.text()).toContain('Marcelão Dev');
+
     // Root index is now the new SPA, not the old linktree.
     await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('h1')).toHaveText('Lançamentos que param o feed.');
+  });
+});
+
+test.describe('Orbit Lock game', () => {
+  test('starts, scores a timed hit, pauses and resumes', async ({ page }) => {
+    const errors = collectErrors(page);
+    await page.goto(`${BASE}/play/`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(
+      () => document.querySelector('[data-testid="game-stage"]')?.getAttribute('data-ready') === 'true',
+      null,
+      { timeout: 30_000 },
+    );
+    await expect(page).toHaveTitle(/Orbit Lock/);
+    await expect(page.getByTestId('game-start-screen')).toBeVisible();
+    await expect(page.getByTestId('game-start')).toHaveText(/Jogar/);
+    await expect(page.locator('.play-footer')).toContainText('marcelão.dev');
+
+    await page.getByTestId('game-start').click();
+    await expect(page.getByTestId('game-stage')).toHaveAttribute('data-phase', 'playing');
+    await expect(page.getByTestId('game-hud')).toBeVisible();
+    await expect(page.getByTestId('hud-score')).toHaveText('0');
+
+    // The satellite starts at angle 0 and reaches the opposite arc around t≈2.03s.
+    await page.waitForTimeout(2020);
+    await page.getByTestId('game-tap').click({ position: { x: 120, y: 260 } });
+    await expect(page.getByTestId('hud-score')).not.toHaveText('0');
+    const score = Number(await page.getByTestId('hud-score').innerText());
+    expect(score).toBeGreaterThanOrEqual(1);
+    await expect(page.getByTestId('game-toast')).toContainText(/PERFEITO|\+1/);
+
+    await page.waitForTimeout(350);
+    await page.keyboard.press('p');
+    await expect(page.getByTestId('game-stage')).toHaveAttribute('data-phase', 'paused');
+    await expect(page.getByTestId('game-pause-screen')).toBeVisible();
+    await page.getByTestId('game-resume').click();
+    await expect(page.getByTestId('game-stage')).toHaveAttribute('data-phase', 'playing');
+    expect(errors).toEqual([]);
+  });
+
+  test('three quick misses end the run and the game-over screen links to Loop Studio', async ({ page }) => {
+    const errors = collectErrors(page);
+    await page.goto(`${BASE}/play/`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(
+      () => document.querySelector('[data-testid="game-stage"]')?.getAttribute('data-ready') === 'true',
+      null,
+      { timeout: 30_000 },
+    );
+    await page.getByTestId('game-start').click();
+    await expect(page.getByTestId('game-stage')).toHaveAttribute('data-phase', 'playing');
+
+    for (let i = 0; i < 3; i += 1) {
+      await page.getByTestId('game-tap').click({ position: { x: 90, y: 280 } });
+      await page.waitForTimeout(90);
+    }
+    await expect(page.getByTestId('game-stage')).toHaveAttribute('data-phase', 'over');
+    const over = page.getByTestId('game-over-screen');
+    await expect(over).toBeVisible();
+    await expect(over).toContainText(/fim de jogo/i);
+    await expect(page.getByTestId('game-final-score')).toHaveText('0');
+    await expect(page.getByTestId('game-studio-link')).toHaveAttribute('href', '/studio/');
+
+    await page.getByTestId('game-restart').click();
+    await expect(page.getByTestId('game-stage')).toHaveAttribute('data-phase', 'playing');
+    await page.getByTestId('game-pause').click();
+    await expect(page.getByTestId('game-pause-screen')).toBeVisible();
+    await page.getByTestId('game-restart-paused').click();
+    await expect(page.getByTestId('game-stage')).toHaveAttribute('data-phase', 'playing');
+    expect(errors).toEqual([]);
   });
 });
 
@@ -325,6 +407,21 @@ test.describe('mobile', () => {
     const shell = await page.locator('.preview-shell').boundingBox();
     expect(shell?.width).toBeGreaterThan(180);
     expect(shell?.width).toBeLessThanOrEqual(390);
+
+    // Orbit Lock fills the phone viewport and starts with a tap.
+    await page.goto(`${BASE}/play/`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(
+      () => document.querySelector('[data-testid="game-stage"]')?.getAttribute('data-ready') === 'true',
+      null,
+      { timeout: 30_000 },
+    );
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+    const stage = await page.getByTestId('game-stage').boundingBox();
+    expect(Math.round(stage?.width ?? 0)).toBe(390);
+    expect(Math.round(stage?.height ?? 0)).toBe(844);
+    await page.getByTestId('game-start').tap();
+    await expect(page.getByTestId('game-stage')).toHaveAttribute('data-phase', 'playing');
+    await expect(page.getByTestId('game-hud')).toBeVisible();
     expect(errors).toEqual([]);
   });
 });

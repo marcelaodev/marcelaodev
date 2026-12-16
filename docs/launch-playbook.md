@@ -16,6 +16,8 @@ Three motions, run in **batches**:
 
 No daily posts. No fixed live-stream schedule. You can skip a week without breaking anything — the site, the tool and the outreach list keep working.
 
+> **Ready-made assets (2026-12-16):** `docs/launch-bundle/` now contains a 24s vertical launch video, cover/end cards, a full Substack article, YouTube Short + long-form scripts, and social captions for LinkedIn/X/Instagram/TikTok/Shorts/communities. Three 6s 9:16 demo loops with soundtrack live in `public/demos/`. You can publish the first batch without creating anything from scratch.
+
 ## 2. Content pillars
 
 1. **Proof / spectacle (40%)** — the loops themselves. 6–15 second clips of Orbit, Kinetic Grid and Ribbon outputs, palette swaps, before/after copy, "Loop Studio in 45 seconds".

@@ -207,6 +207,58 @@ export function Landing() {
                 Essa é a parte sob medida — me conta o que você está lançando <span aria-hidden="true">→</span>
               </Link>
             </div>
+
+            <div className="specimen-downloads" aria-label="Baixar amostras em vídeo MP4">
+              <span className="specimen-downloads-label">Baixe as amostras em 9:16 (6s, com trilha):</span>
+              <span className="specimen-downloads-links">
+                <a href="/demos/orbit-9x16.mp4" download>
+                  Orbit MP4 <span aria-hidden="true">↓</span>
+                </a>
+                <a href="/demos/kinetic-9x16.mp4" download>
+                  Kinetic Grid MP4 <span aria-hidden="true">↓</span>
+                </a>
+                <a href="/demos/ribbon-9x16.mp4" download>
+                  Ribbon MP4 <span aria-hidden="true">↓</span>
+                </a>
+                <a href="/demos/launch-video-9x16.mp4" download>
+                  Vídeo de lançamento (24s) <span aria-hidden="true">↓</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section id="jogo" className="section game-section" aria-labelledby="game-heading">
+          <div className="container">
+            <div className="game-promo">
+              <div className="game-promo-copy">
+                <p className="eyebrow">
+                  <span className="eyebrow-dot" /> Experimento / jogo grátis
+                </p>
+                <h3 id="game-heading">
+                  Orbit <em>Lock</em>
+                </h3>
+                <p>
+                  Um micro-jogo de 30 segundos feito em Three.js: toque quando o satélite cruzar o arco laranja,
+                  acerte o centro para valer 2 e sobreviva enquanto a órbita acelera. Sem download, sem cadastro — e
+                  com recorde salvo no seu navegador.
+                </p>
+                <div className="game-promo-actions">
+                  <Link to="/play/" className="btn btn-accent">
+                    Jogar agora <span aria-hidden="true">→</span>
+                  </Link>
+                  <span className="game-promo-meta">Grátis · mobile-first · feito com Three.js</span>
+                </div>
+              </div>
+              <div className="game-promo-visual" aria-hidden="true">
+                <div className="game-promo-orbit">
+                  <span className="game-promo-ring" />
+                  <span className="game-promo-arc" />
+                  <span className="game-promo-core" />
+                  <span className="game-promo-sat" />
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 

@@ -64,6 +64,7 @@ export function Footer({ showCta = true }: FooterProps) {
           <div>
             <span className="footer-col-title">Estúdio</span>
             <Link to="/studio">Loop Studio</Link>
+            <Link to="/play/">Orbit Lock (jogo)</Link>
             <Link to="/#specimens">Amostras</Link>
             <Link to="/#pricing">Preços</Link>
           </div>

@@ -4,6 +4,7 @@ import { SiteNav } from './SiteNav';
 
 const links = [
   { to: '/#specimens', label: 'Amostras' },
+  { to: '/#jogo', label: 'Jogo' },
   { to: '/#process', label: 'Processo' },
   { to: '/#pricing', label: 'Preços' },
   { to: '/#conecte', label: 'Conteúdos' },

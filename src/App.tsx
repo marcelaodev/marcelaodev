@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Landing } from './pages/Landing';
 import { Studio } from './pages/Studio';
 import { Brief } from './pages/Brief';
+import { Play } from './pages/Play';
 import { NotFound } from './pages/NotFound';
 
 function ScrollManager() {
@@ -31,6 +32,7 @@ export function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/studio" element={<Studio />} />
         <Route path="/brief" element={<Brief />} />
+        <Route path="/play" element={<Play />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

@@ -960,6 +960,51 @@ section[id] {
   color: var(--ink-muted);
 }
 
+.specimen-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--line);
+  color: var(--ink-muted);
+}
+.specimen-downloads-label {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.specimen-downloads-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+.specimen-downloads-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(245, 242, 233, 0.035);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+.specimen-downloads-links a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(255, 107, 26, 0.06);
+}
+
 /* ---------- Engineered / code card ---------- */
 
 .engineered {
