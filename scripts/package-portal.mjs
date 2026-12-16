@@ -5,7 +5,7 @@
  * Usage: npm run build:portal
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -53,6 +53,8 @@ writeFileSync(
 );
 
 mkdirSync(downloadsDir, { recursive: true });
+// Never update an old archive in place: stale hashed bundles would linger in the zip.
+rmSync(zipPath, { force: true });
 try {
   execFileSync('zip', ['-r', '-q', '-X', zipPath, '.'], { cwd: portalDir, stdio: 'pipe' });
 } catch (error) {

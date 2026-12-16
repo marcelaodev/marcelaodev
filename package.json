@@ -16,7 +16,7 @@
     "export:videos": "node scripts/export-demos.mjs",
     "launch:video": "node scripts/build-launch-video.mjs",
     "launch:bundle": "npm run build && node scripts/export-demos.mjs && node scripts/build-launch-video.mjs",
-    "build:portal": "vite build --config vite.portal.config.ts && node scripts/package-portal.mjs"
+    "build:portal": "rm -rf dist-portal && vite build --config vite.portal.config.ts && node scripts/package-portal.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

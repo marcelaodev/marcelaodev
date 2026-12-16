@@ -37,7 +37,7 @@ npm test               # unit tests (includes Orbit Lock rules + portal detectio
 npm run test:e2e       # browser tests (landing, studio, export, brief, game, mobile, legacy routes)
 ```
 
-Latest portal zip: **~557 KB compressed**, ~1.0 MB uncompressed, 10 files (JS bundle 855 KB / 232 KB gzip, CSS 16 KB, 5 local font files, README). Well within portal limits (e.g. CrazyGames: 250 MB total, 1,500 files, ≤50 MB initial download).
+Latest portal zip: **~333 KB compressed**, ~1.05 MB uncompressed, 10 files (JS bundle 855 KB / 232 KB gzip, CSS 16 KB, 5 local font files, README). Well within portal limits (e.g. CrazyGames: 250 MB total, 1,500 files, ≤50 MB initial download).
 
 ## 2. Portal SDK hooks implemented
 

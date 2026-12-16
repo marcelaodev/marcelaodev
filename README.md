@@ -76,7 +76,7 @@ public/
   demos/                   # Real 1080×1080 poster frames + 9:16 MP4 loops + launch video
   demos/orbit-9x16.mp4, kinetic-9x16.mp4, ribbon-9x16.mp4   # 6s exports with soundtrack
   demos/launch-video-9x16.mp4                              # 24s vertical launch video
-  downloads/orbit-lock-portal.zip                          # Standalone portal package (~557 KB)
+  downloads/orbit-lock-portal.zip                          # Standalone portal package (~333 KB)
   trilha*/ blog/ assets/ agenda-posts.html Imagens/        # Preserved legacy content (same URLs)
 portal.html, vite.portal.config.ts   # Standalone portal build entry/config
 docs/
@@ -102,7 +102,7 @@ tests/
 - **Rules:** tap/click/Space when the satellite is inside the orange arc. Perfect center = +2, edge = +1, miss = lose one of 3 lives. Each hit speeds up the orbit and shrinks the arc; every 8 hits reverses direction. Best score + mute saved locally.
 - **Mobile-first:** full-viewport stage on phones, safe-area padding, pointer/touch + keyboard, pause on tab hide, canvas DPR capped at 2.
 - **Portal ready:** `?portal=crazygames` / `?portal=poki` lazily loads the matching SDK, or the bridge auto-detects an injected `window.CrazyGames.SDK` / `window.PokiSDK`. Hooks: `init`, `loadingStart/Stop`, `gameplayStart/Stop`, `happyTime`, `commercialBreak` on replay. Everything is defensive and no-op on the open web.
-- **Standalone package:** `npm run build:portal` emits the relative-path zip `public/downloads/orbit-lock-portal.zip` (~557 KB compressed, ~1.05 MB uncompressed). Verified with a mocked CrazyGames SDK: `init → loadingStart → loadingStop → gameplayStart → gameplayStop → ad:midgame → gameplayStart`.
+- **Standalone package:** `npm run build:portal` emits the relative-path zip `public/downloads/orbit-lock-portal.zip` (~333 KB compressed, ~1.05 MB uncompressed). Verified with a mocked CrazyGames SDK: `init → loadingStart → loadingStop → gameplayStart → gameplayStop → ad:midgame → gameplayStart`.
 - See `docs/game-portal-submission.md` for portal-by-portal notes and the user-only steps (developer accounts, payout onboarding, upload).
 
 ## Launch bundle (social distribution)
