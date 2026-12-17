@@ -118,7 +118,7 @@ Ready-to-post assets live in `docs/launch-bundle/`:
 
 ## Deployment
 
-Pushes to `main` run `.github/workflows/deploy.yml`: install → typecheck → unit tests → build → upload `dist/` → deploy to **GitHub Pages** (custom domain `marcelao.dev`, CNAME preserved in `public/CNAME`). The workflow builds the SPA entry points `/studio/`, `/brief/`, `/play/` and `404.html` so deep links return HTTP 200 / boot the router. The legacy S3 workflow for `irmaos.dev` was removed.
+Pushes to `main` run `.github/workflows/deploy.yml`, which uploads the static legacy link-tree site in `linktree/` directly to **GitHub Pages** (custom domain `marcelao.dev`). The link tree was restored from the pre-studio version and intentionally omits the Trilha de Estudos link. The studio/game source remains in this repository for local development (`npm run dev`), but the current Pages workflow does not build or publish `dist/`.
 
 ## Test status (2026-12-16)
 
